@@ -1,0 +1,6 @@
+# 인프라 변경은 지정한 리뷰어의 승인이 필요하다 (Settings > Branches 보호 규칙에서 Require review from Code Owners)
+# /infra/          @{GITHUB_ACCOUNT_NAME}
+# /.github/        @k{GITHUB_ACCOUNT_NAME}
+
+/infra/          @kickscar-devops
+/.github/        @kickscar-devops
