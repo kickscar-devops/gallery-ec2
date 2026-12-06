@@ -50,7 +50,9 @@ jobs:
         working-directory: ${{ env.WORKING_DIR }} 
         env:
           GITHUB_TOKEN: ${{ github.token }}         
-        run: tflint --init && tflint --recursive
+        run: |
+          tflint --init
+          tflint --recursive --config "$(pwd)/.tflint.hcl"
 
       - name: Security Scan
         uses: aquasecurity/tfsec-action@v1.0.3
