@@ -1,6 +1,7 @@
-# 인프라 변경은 지정한 리뷰어의 승인이 필요하다 (Settings > Branches 보호 규칙에서 Require review from Code Owners)
+# 인프라 변경의 리뷰어를 지정한다. 협업 저장소에서는 Branch 보호 규칙의 Require review from Code Owners와 함께 사용한다
+
 # /infra/          @{GITHUB_ACCOUNT_NAME}
-# /.github/        @k{GITHUB_ACCOUNT_NAME}
+# /.github/        @{GITHUB_ACCOUNT_NAME}
 
 /infra/          @kickscar-devops
 /.github/        @kickscar-devops

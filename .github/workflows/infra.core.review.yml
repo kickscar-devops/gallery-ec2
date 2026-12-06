@@ -54,12 +54,20 @@ jobs:
           tflint --init
           tflint --recursive --config "$(pwd)/.tflint.hcl"
 
+      # - name: Security Scan
+      #   uses: aquasecurity/tfsec-action@v1.0.3
+      #   with:
+      #     working_directory: ${{ env.WORKING_DIR }}
+      #     soft_fail: true
+      #     github_token: ${{ github.token }}
       - name: Security Scan
-        uses: aquasecurity/tfsec-action@v1.0.3
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          working_directory: ${{ env.WORKING_DIR }}
-          soft_fail: true
-          github_token: ${{ github.token }}
+          scan-type: config
+          scan-ref: ${{ env.WORKING_DIR }}
+          version: v0.77.0
+          severity: MEDIUM,HIGH,CRITICAL
+          exit-code: "0"
 
   plan:
     needs: quality-gate
