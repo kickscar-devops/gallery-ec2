@@ -56,7 +56,7 @@ locals {
     gen_password_rule = {
       length           = 20
       special          = true
-      override_special = "!#$%^&*()-_=+"
+      override_special = "!#^&*()-_=+"
     }
 
     secret = {
