@@ -1,1 +1,1 @@
-key="core/dev/terraform.tfstate"
+key="ec2/core/dev/terraform.tfstate"

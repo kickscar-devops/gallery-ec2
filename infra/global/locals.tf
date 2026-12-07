@@ -1,6 +1,6 @@
 locals {
   org       = "tf-core"
-  project   = "gallery-ec2"
+  project   = "gallery"
   namespace = "${local.org}-${local.project}"
 
   github = {

@@ -9,8 +9,8 @@ terraform {
   }
 
   backend "s3" {
-    # bucket       = "tf-core-gallery-ec2-tfstate-{UNIQUE-S3BUCKET-PREFIX}"
-    bucket       = "tf-core-gallery-ec2-tfstate-kickscar-devops"
+    # bucket       = "tf-core-gallery-tfstate-{UNIQUE-S3BUCKET-PREFIX}"
+    bucket       = "tf-core-gallery-tfstate-kickscar-devops"
     region       = "ap-northeast-2"
     encrypt      = true
     use_lockfile = true

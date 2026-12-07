@@ -46,7 +46,7 @@ gallery-ec2/
 | 언제 만드나 | 맨 처음 한 번 | bootstrap 다음 한 번 | 환경(dev · prod)마다, 필요할 때마다 |
 | 언제 지우나 | 실습을 완전히 끝낼 때 | 실습을 완전히 끝낼 때 | 실습을 마칠 때마다 (과금) |
 | 누가 배포하나 | 사람(로컬) | 사람(로컬) | GitHub Actions (처음에는 로컬도 가능) |
-| state 위치 | 로컬 파일 `infra/bootstrap/terraform.tfstate` | 버킷의 `global/terraform.tfstate` | 버킷의 `core/dev/…` · `core/prod/…` |
+| state 위치 | 로컬 파일 `infra/bootstrap/terraform.tfstate` | 버킷의 `global/terraform.tfstate` | 버킷의 `ec2/core/dev/…` · `ec2/core/prod/…` |
 
 세 프로젝트는 앞 단계가 만든 것을 뒤 단계가 사용한다. 그래서 **배포는 ① → ② → ③, 삭제는 ③ → ② → ①** 순서다.
 
@@ -140,6 +140,8 @@ EC2의 `user_data` 가 인증 없이 이 저장소를 clone해 `app/` 을 빌드
 ## 3. 배포 순서
 
 **반드시 ① bootstrap → ② global → ③ core 순서로 배포한다.** 뒤 단계가 앞 단계의 결과(버킷, 역할)를 사용한다.
+
+> ① bootstrap · ② global은 `gallery-eks` 와 공용이다. 다른 저장소에서 이미 생성했으면 건너뛰고 ③ core부터 배포한다.
 
 모든 명령은 AWS 자격 증명이 설정된 로컬 터미널에서 실행한다. `tf` 는 `terraform` 의 별칭이다.
 
@@ -277,11 +279,11 @@ $ tf destroy -var-file="env.dev.tfvars" -auto-approve
 $ tf init -backend-config="env.prod.backend.hcl" -reconfigure
 $ tf destroy -var-file="env.prod.tfvars" -auto-approve
 
-# ② global (다른 저장소가 이 OIDC provider · 역할을 쓰지 않을 때만)
+# ② global (gallery-eks의 core도 삭제한 뒤에만. 두 저장소가 이 OIDC provider · 역할을 공용으로 사용한다)
 $ cd ../global
 $ tf destroy
 
-# ① bootstrap (마지막, 모든 state를 지운 뒤)
+# ① bootstrap (마지막, gallery-eks까지 모든 state를 지운 뒤)
 $ cd ../bootstrap
 $ tf destroy
 ```
