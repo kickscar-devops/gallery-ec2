@@ -1,0 +1,6 @@
+gallery: host@v1.0.0
+source: https://github.com/kickscar/learning-series/tree/gallery-host-v1.0.0/Cloud/Workloads/gallery-spring-boot
+path: app
+local-changes:
+  - Dockerfile · .dockerignore: Gallery Dockerfile 형식으로 다시 작성(컨테이너 실행 실습용)
+  - README.md · src/test 제외, src/.gitignore 추가
